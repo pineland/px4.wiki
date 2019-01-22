@@ -31,7 +31,7 @@ px4-dev-nuttx-clang | Clang and NuttX tools
 ##### 2-1.2.2 드라이버를 작업디렉토리로 이동하고 빌드관련 스크립트 수정
     $ mv ./NVIDIA-Linux-x86_64-384.130.run ./docker3d/ubuntuWithNvidiaDriver/.
     $ cd ./docker3d/ubuntuWithNvidiaDriver
-    $ vi ./build.sh                     # 다운로드 받은 Driver 명으로 수정
+    $ vi ./build.sh                     # 빌드되는 이미지명 수정 및 다운로드 받은 Driver 명으로 수정
       IMAGE_NAME=ubuntu_with_nvidia_driver   ->   IMAGE_NAME=px4io/px4-dev-ros:support_hw_accelerated_opengl
       NVIDIA-Linux-x86_64-337.12.run   ->   NVIDIA-Linux-x86_64-384.130.run
     $ vi ./Dockerfile                     # 2번에서 다운로드 받은 이미지 명으로 수정, NVIDIA 드라이버 실행 전 kmod 설치명령어 추가
