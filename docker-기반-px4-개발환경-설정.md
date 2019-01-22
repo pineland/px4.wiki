@@ -19,7 +19,7 @@ px4-dev-snapdragon | Qualcomm Snapdragon Flight toolchain
 px4-dev-clang | Clang tools
 px4-dev-nuttx-clang | Clang and NuttX tools
 
-## (옵션) 2-1.H/W accelerated OPENGL 지원을 위해 이미지 추가 빌드
+## (옵션) 2-1. H/W accelerated OPENGL 지원을 위해 이미지 추가 빌드
 * Gazebo와 같은 3D 그래픽 프로그램을 실행할 경우, H/W accelerated OPENGL 지원을 위해 이미지를 추가 빌드해야한다.
 * 참고 : http://gernotklingler.com/blog/howto-get-hardware-accelerated-opengl-support-docker/
 #### 2-1.1 build & run 모듈 다운로드 
