@@ -19,6 +19,23 @@ px4-dev-snapdragon | Qualcomm Snapdragon Flight toolchain
 px4-dev-clang | Clang tools
 px4-dev-nuttx-clang | Clang and NuttX tools
 
+## (옵션) 2-1.H/W accelerated OPENGL 지원을 위해 이미지 추가 빌드
+* Gazebo와 같은 그래픽 라이브러리 이미지를 실행할 경우, H/W accelerated OPENGL 지원을 위해 이미지를 추가 빌드해야한다.
+* 참고 : http://gernotklingler.com/blog/howto-get-hardware-accelerated-opengl-support-docker/
+#### 2-1.1 build & run 모듈 다운로드 
+    $ git clone https://github.com/gklingler/docker3d
+#### 2-1.2 그래픽 드라이버 다운로드
+##### 2-1.2.1 nvidia 홈페이지에서 공식 드라이버 다운로드 (호스트에 nvidia 카드가 있는 경우)
+    * nvidia 홈페이지에서 Linux 용 nvidia 드라이버(호스트에 설치된 버전과 같은 버전)을 다운로드
+##### 2-1.2.2 드라이버를 작업디렉토리로 이동하고 빌드관련 스크립트 수정
+    $ mv ./NVIDIA-Linux-x86_64-384.130.run ./docker3d/ubuntuWithNvidiaDriver/.
+    $ cd ./docker3d/ubuntuWithNvidiaDriver
+    $ vi ./build.sh                     # 다운로드 받은 Driver 명으로 수정
+      NVIDIA-Linux-x86_64-337.12.run   ->   NVIDIA-Linux-x86_64-384.130.run
+    $ vi ./Dockerfile                     # 2번에서 다운로드 받은 이미지 명으로 수정, NVIDIA 드라이버 실행 전 kmod 설치명령어 추가
+      FROM ubuntu   ->    FROM px4io/px4-dev-ros:latest
+                    ->    RUN apt-get install -y kmod
+    $ ./build.sh         # 우분투 기반 이미지를 빌드하고 nvidia 드라이버를 설치합니다.
 # 3. Container 내에서 빌드할 PX4 source code 다운로드
     $ mkdir src
     $ cd src
@@ -35,6 +52,6 @@ px4-dev-nuttx-clang | Clang and NuttX tools
       -p 14556:14556/udp \
       --name=px4_container px4-dev-ros:latest /bin/bash
 
-# 5. Container 내에서 gazebo 실행
+# 5. Container 내에서 SITL 실행
     $ cd /src/Firmware    
     $ make px4_sitl_default gazebo
