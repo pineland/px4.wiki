@@ -6,7 +6,7 @@
 # 2. 적당한 docker 이미지 다운로드
     $ docker pull <Container name>
 
-* Conainer 리스트  
+* Candidate Container 리스트  
     
 Container | Description
 |:-------:|:-------------|
