@@ -27,6 +27,7 @@ px4-dev-nuttx-clang | Clang and NuttX tools
 #### 2-1.2 그래픽 드라이버 다운로드
 ##### 2-1.2.1 nvidia 홈페이지에서 공식 드라이버 다운로드 (호스트에 nvidia 카드가 있는 경우)
     * nvidia 홈페이지에서 Linux 용 nvidia 드라이버(호스트에 설치된 버전과 같은 버전)을 다운로드
+    * 호스트에 nvidia 카드 이외의 그래픽 카드가 설치된 경우에는 위 참고 사이트 참조할 것
 ##### 2-1.2.2 드라이버를 작업디렉토리로 이동하고 빌드관련 스크립트 수정
     $ mv ./NVIDIA-Linux-x86_64-384.130.run ./docker3d/ubuntuWithNvidiaDriver/.
     $ cd ./docker3d/ubuntuWithNvidiaDriver
