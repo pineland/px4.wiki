@@ -51,3 +51,13 @@ network={  <br>
 ### 4.2.2 Ethernet 라우터에 웹 인터페이스가 있는 경우 연결된 모든 장치의 IP 주소가 표시 될 수 있다.
   
 ## 4.3 <a href="http://www.putty.org/">PuTTY</a>를 이용하여 라즈베리파이에 접속한다.
+
+# 5. 라즈베리파이에 필요한 패키지 설치
+## 5.1 인터넷 연결상태 점검
+`$ ping google.com 또는 ping 173.194.126.196`
+## 5.2 패키지 설치
+`sudo apt-get update    #Update the list of packages in the software center`
+`sudo apt-get install screen python-wxgtk2.8 python-matplotlib python-opencv python-pip python-numpy python-dev libxml2-dev libxslt-dev python-lxml`
+`sudo pip install future`
+`sudo pip install pymavlink`
+`sudo pip install mavproxy`
