@@ -29,17 +29,18 @@
 #### 4.1.1.1 Apsync를 사용하는 경우
 * 처음에 부팅하면, 나라가 설정이 안되어 WiFi를 사용하지 못한다라는 메시지가 나오는 경우
   /etc/wpa_applicant.conf 파일에 다음을 넣어준다음, 재부팅한다.  
-<table><tr><td>
-ctrl_interface=/var/run/wpa_supplicant  <br>
+&nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td>
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev  <br>
 country=us  <br>
 update_config=1  <br>
 network={  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;  ssid="AndroidHotspot0507"  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;  psk="패스워드"  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;  key_mgmt=WPA-PSK  <br>
-} 
-</td></tr></table>
-   
+} </td></tr></table>
+
+* ssh 접속이 안되는 경우에는 raspi-config를 실행하여 5. Interfacing Options > SSH 를 선택 후 SSH server enable에 '예'를 선택한 후 재부팅한다.
+ 
 ### 4.1.2 라즈베리파이 보드에서 Ethernet 라우터로 Ethernet LAN 케이블을 연결
 ### 4.1.3 라즈베리파이와 데스크탑(또는 노트북) 컴퓨터 사이에 Ethernet LAN 케이블을 연결
 제어판(설정)의 맨 아래에 "네트워크 및 공유 센터(또는 인터넷)"를 열고 데스크탑이 인터넷에 연결되는 네트워크 연결(WiFi(AndroidHotspot0507))을 클릭하고 속성을 선택한 다음 공유 탭에서 "다른 컴퓨터가 이 컴퓨터의 인터넷 연결을 통해 연결하도록 허용"을 선택한다.
