@@ -27,8 +27,8 @@
 다음 방법 중 하나를 사용하여 라즈베리파이를 로컬 네트워크에 연결한다.
 ### 4.1.1 라즈베리파이 보드에서 USB 동글을 사용
 #### 4.1.1.1 Apsync를 사용하는 경우
-* 처음에 부팅하면, 나라가 설정이 안되어 WiFi를 사용하지 못한다라는 메시지가 나오는 경우
-  /etc/wpa_applicant.conf 파일에 다음을 넣어준다음, 재부팅한다.  
+##### 4.1.1.1.1 WiFi 접속 설정
+처음에 부팅하면, 나라가 설정이 안되어 WiFi를 사용하지 못한다라는 메시지가 나온다. 이때, /etc/wpa_applicant.conf 파일에 다음을 넣어준다음, 재부팅한다.  
 &nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td>
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev  <br>
 country=us  <br>
@@ -39,7 +39,9 @@ network={  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;  key_mgmt=WPA-PSK  <br>
 } </td></tr></table>
 
-* ssh 접속이 안되는 경우에는 raspi-config를 실행하여 5. Interfacing Options > SSH 를 선택 후 SSH server enable에 '예'를 선택한 후 재부팅한다.
+##### 4.1.1.1.2 ssh 접속 설정
+* raspi-config를 실행하여 5. Interfacing Options > SSH 를 선택 후 SSH server enable에 '예'를 선택한 후 재부팅한다.
+* 또는, /boot 디렉토리에 touch 명령어를 사용하여 ssh 파일을 만들어준 후 재부팅한다.
  
 ### 4.1.2 라즈베리파이 보드에서 Ethernet 라우터로 Ethernet LAN 케이블을 연결
 ### 4.1.3 라즈베리파이와 데스크탑(또는 노트북) 컴퓨터 사이에 Ethernet LAN 케이블을 연결
