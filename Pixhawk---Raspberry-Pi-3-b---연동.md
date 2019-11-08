@@ -12,8 +12,13 @@
 * 이미지 압축을 푼다.
 * <a href="https://sourceforge.net/projects/win32diskimager/">Win32DiskImager</a>를 이용하여 이미지를 SD카드에 굽는다.
 * 해당 SD카드를 라즈베리파이에 꼽는다.
-
 ### 2.1.2 Rasbian  버전(RPi 3 b 지원용) 설치
-
+업그레이드 필요
 ### 2.1.3 Rasbian Stretch 버전(RPi 3 b+ 지원용) 설치
-핫스팟 등 모든 모듈을 일일이 설정 필요 
+핫스팟 등 모든 모듈을 일일이 설정 필요
+
+# 3. 픽스호크 설정
+픽스호크와 지상국(예: Mission Planner)을 연결하고 지상국에서 다음의 매개 변수를 설정한다.
+* SERIAL2_PROTOCOL = 1  ☜ 직렬 포트에서 MAVLink를 활성화한다.
+* SERIAL2_BAUD = 921    ☜ 픽스호크가 라즈베리파이에 921600 baud로 통신할 수 있게 한다.
+* LOG_BACKEND_TYPE = 3  ☜ APSync를 사용하여 dataflash 로그 파일을 라즈베리파이로 스트리밍하는 경우에 설정한다.
