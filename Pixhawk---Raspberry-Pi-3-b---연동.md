@@ -56,8 +56,8 @@ network={  <br>
 ## 5.1 인터넷 연결상태 점검
 `$ ping google.com 또는 ping 173.194.126.196`
 ## 5.2 패키지 설치
-`sudo apt-get update`  
-`sudo apt-get install screen python-wxgtk2.8 python-matplotlib python-opencv python-pip python-numpy python-dev libxml2-dev libxslt-dev python-lxml`  
-`sudo pip install future`  
-`sudo pip install pymavlink`  
-`sudo pip install mavproxy`  
+`$ sudo apt-get update`  
+`$ sudo apt-get install screen python-wxgtk2.8 python-matplotlib python-opencv python-pip python-numpy python-dev libxml2-dev libxslt-dev python-lxml`  
+`$ sudo pip install future`  
+`$ sudo pip install pymavlink`  
+`$ sudo pip install mavproxy`  
