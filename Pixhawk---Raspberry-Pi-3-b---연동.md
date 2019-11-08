@@ -12,9 +12,9 @@
 * 이미지 압축을 푼다.
 * <a href="https://sourceforge.net/projects/win32diskimager/">Win32DiskImager</a>를 이용하여 이미지를 SD카드에 굽는다.
 * 해당 SD카드를 라즈베리파이에 꼽는다.
-### 2.1.2 Rasbian  버전(RPi 3 b 지원용) 설치
+### (옵션)2.1.2 Rasbian  버전(RPi 3 b 지원용) 설치
 업그레이드 필요
-### 2.1.3 Rasbian Stretch 버전(RPi 3 b+ 지원용) 설치
+### (옵션)2.1.3 Rasbian Stretch 버전(RPi 3 b+ 지원용) 설치
 핫스팟 등 모든 모듈을 일일이 설정 필요
 
 # 3. 픽스호크 설정
@@ -43,14 +43,14 @@ network={  <br>
 * raspi-config를 실행하여 5. Interfacing Options > SSH 를 선택 후 SSH server enable에 '예'를 선택한 후 재부팅한다.
 * 또는, /boot 디렉토리에 touch 명령어를 사용하여 ssh 파일을 만들어준 후 재부팅한다.
  
-### 4.1.2 라즈베리파이 보드에서 Ethernet 라우터로 Ethernet LAN 케이블을 연결
-### 4.1.3 라즈베리파이와 데스크탑(또는 노트북) 컴퓨터 사이에 Ethernet LAN 케이블을 연결
+### (옵션)4.1.2 라즈베리파이 보드에서 Ethernet 라우터로 Ethernet LAN 케이블을 연결
+### (옵션)4.1.3 라즈베리파이와 데스크탑(또는 노트북) 컴퓨터 사이에 Ethernet LAN 케이블을 연결
 제어판(설정)의 맨 아래에 "네트워크 및 공유 센터(또는 인터넷)"를 열고 데스크탑이 인터넷에 연결되는 네트워크 연결(WiFi(AndroidHotspot0507))을 클릭하고 속성을 선택한 다음 공유 탭에서 "다른 컴퓨터가 이 컴퓨터의 인터넷 연결을 통해 연결하도록 허용"을 선택한다.
 
 ## 4.2 라즈베리파이의 IP 주소를 정한다.
 ### 4.2.1 라즈베리파이의 터미널 화면에 액세스 할 수 있는 경우 (예: 화면, 키보드, 마우스가 연결된 경우) 
 /sbin/ifconfig 명령을 사용하여 정한다.
-### 4.2.2 Ethernet 라우터에 웹 인터페이스가 있는 경우 연결된 모든 장치의 IP 주소가 표시 될 수 있다.
+### (옵션)4.2.2 Ethernet 라우터에 웹 인터페이스가 있는 경우 연결된 모든 장치의 IP 주소가 표시 될 수 있다.
   
 ## 4.3 <a href="http://www.putty.org/">PuTTY</a>를 이용하여 라즈베리파이에 접속한다.
 
