@@ -18,7 +18,9 @@
 핫스팟 등 모든 모듈을 일일이 설정 필요
 
 # 3. 픽스호크 설정
-픽스호크와 지상국(예: Mission Planner)을 연결하고 지상국에서 다음의 매개 변수를 설정한다.
-* SERIAL2_PROTOCOL = 1  ☜ 직렬 포트에서 MAVLink를 활성화한다.
-* SERIAL2_BAUD = 921    ☜ 픽스호크가 라즈베리파이에 921600 baud로 통신할 수 있게 한다.
+픽스호크와 지상국(예: 미션 플래너)을 연결하고 지상국에서 다음의 매개 변수를 설정한다. 미션 플래너의 경우, 상단 메뉴 중 CONFIG/TUNING > Full Parameter List에서 설정할 수 있다.
+* SERIAL2_PROTOCOL = 1  ☜ TELEM2(직렬 포트)에서 MAVLink를 활성화한다.
+* SERIAL2_BAUD = 921    ☜ 픽스호크가 라즈베리파이와 921600 baud로 통신할 수 있게 한다.
 * LOG_BACKEND_TYPE = 3  ☜ APSync를 사용하여 dataflash 로그 파일을 라즈베리파이로 스트리밍하는 경우에 설정한다.
+# 4. SSH / Telnet 클라이언트를 사용하여 라즈베리파이에 접속
+<a href="http://www.putty.org/">PuTTY</a>를 이용하여 라즈베리파이에 접속한다.
