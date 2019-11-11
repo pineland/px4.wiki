@@ -121,3 +121,23 @@ screen -d -m -s /bin/bash mavproxy.py --master=/dev/ttyAMA0 --baudrate 57600 --a
 * mav.parm : Pixhawk의 모든 매개 변수 값이 있는 텍스트 파일
 * flight.tlog : 미션 플래너 (및 기타 여러 도구)를 사용하여 열 수 있는 드론의 고도, 자세 등을 포함한 텔레메트리 로그
 * flight.tlog.raw : 위에서 언급 한 .tlog의 모든 데이터와 Pixhawk으로부터 받은 다른 직렬 데이터 (시작 문자열 또는 디버그 출력과 같은 비 MAVLink 형식 메시지를 포함 할 수 있음)
+  
+자동으로 시작된 MAVProxy 응용 프로그램에 연결하려면 라즈베리파이에 로그인하여 다음을 실행한다.
+&nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
+sudo screen -x  </td></tr></table>
+# 9. 라즈베리파이에 DroneKit 설치
+Linux에 DroneKit 설치에 대한 최신 지침은 <a href="http://python.dronekit.io/guide/quick_start.html#installation">DroneKit-Python 설명서</a>에 있다. 여기의 정보는 요약 정보이며 최신 정보가 아닐 수 있다.
+  
+DroneKit-Python dependancies (대부분 MAVProxy를 설치할 때 이미 설치됨)을 설치하고 MAVProxy가 시작될 때 DroneKit을 로드하도록 다음을 실행한다.
+&nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
+sudo apt-get install python-pip python-dev python-numpy python-opencv python-serial python-pyparsing python-wxgtk2.8 libxml2-dev libxslt-dev  <br>
+sudo pip install droneapi  <br>
+echo "module load droneapi.module.api" >> ~/.mavinit.scr </td></tr></table>
+
+그런 다음 DroneKit 스크립트가있는 위치에서 MAVProxy 터미널을 열고 예제를 시작한다.
+&nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
+MANUAL> api start vehicle_state.py </td></tr></table>
+
+만일 droneapi 모듈이 로드되지 않았다는 경고가 표시되면 MAVProxy에서 수동으로 수행 할 수 있다.
+&nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
+MANUAL> module load droneapi.module.api </td></tr></table>
