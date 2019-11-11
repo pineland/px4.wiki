@@ -63,3 +63,9 @@ network={  <br>
 `$ sudo pip install future`  
 `$ sudo pip install pymavlink`  
 `$ sudo pip install mavproxy`  
+
+# 6. 직렬 포트의 OS 제어 비활성화
+Raspberry Pi 구성 유틸리티(raspi-config)를 사용한다.
+`sudo raspi-config`  
+Interfacing Options > Serial  
+serial login shell은 disable하고 serial interface은 enable한다.  
