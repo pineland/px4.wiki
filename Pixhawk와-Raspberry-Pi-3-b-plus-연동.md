@@ -78,7 +78,7 @@ enable_uart = 1
 또한, /boot/cmdline.txt의 내용을 다음과 같이 편집한다.
 &nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> dwc_otg.lpm_enable=0 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles </td></tr></table>
 
-#### <참고> /boot/cmdline.txt의 옵션들   
+##### <참고> /boot/cmdline.txt의 옵션들   
 * dwg_otg.lpm_enable : 라즈베리파이의 USB 컨트롤러로 하여금 OTG(On-The-Go) 모드를 비활성화하도록한다. 운영체제의 적절한 지원 없이 해당 기능이 활성화 되면 문제가 발생할 수 있어 대부분의 라즈베리파이 리눅스 배포판들은 이 모드를 비활성화(0) 한다.
 * console : tty1 장치를 생성한다.
 * root : 리눅스 커널에게 시스템이 동작하는데 필요한 모든 파일들과 디렉터리들을 담고 있는 루트 파일 시스템이 어디에 있는지를 알려준다. 기본 데비안 배포판의 경우 루트파일 시스템은 SD 카드의 두 번째 파티션(디바이스 mmcblk0p2)으로 지정되어 있다.
