@@ -141,3 +141,4 @@ MANUAL> api start vehicle_state.py </td></tr></table>
 만일 droneapi 모듈이 로드되지 않았다는 경고가 표시되면 MAVProxy에서 수동으로 수행 할 수 있다.
 &nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
 MANUAL> module load droneapi.module.api </td></tr></table>
+
