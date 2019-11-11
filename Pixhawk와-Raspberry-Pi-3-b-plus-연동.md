@@ -91,9 +91,19 @@ enable_uart = 1
   
 그 외의 옵션들은 일반 리눅스와 동일하다.  
 # 7. 연결 테스트
+## 7.1 다음 명령을 입력하면 모든 파일이 해당 계정(Pi)에 속하도록 한다.
+&nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
+sudo chown -R pi /home/pi </td></tr></table>
 
+## 7.2 MAVProxy start & ARMING_CHECK
 라즈베리파이와 픽스호크를 ON 시킨 다음, 라즈베리파이에서 아래와 같이 실행한다.
 `sudo -s mavproxy.py --master=/dev/ttyAMA0 --baudrate 921600 --aircraft MyCopter`
+
+MAVProxy가 시작되면, 다음 명령을 입력하여 ARMING_CHECK 매개 변수 값을 표시 할 수 있어야 한다.
+&nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
+param show ARMING_CHECK <br>
+param set ARMING_CHECK 0 <br>
+arm throttle  </td></tr></table>
 
 # 8. MAVProxy가 항상 실행되도록 환경구성
  /etc/rc.local 파일의 마지막 'exit 0' 앞에 아래의 내용을 추가해준다.  
