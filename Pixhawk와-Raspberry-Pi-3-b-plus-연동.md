@@ -91,7 +91,8 @@ enable_uart = 1
   
 그 외의 옵션들은 일반 리눅스와 동일하다.  
 # 7. 연결 테스트
-## 7.1 다음 명령을 입력하면 모든 파일이 해당 계정(Pi)에 속하도록 한다.
+## 7.1 관련 파일 owner confirm
+권한으로 인한 오류 방지를 위해 다음 명령을 입력하면 모든 파일이 해당 계정(Pi)에 속하도록 한다.
 &nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
 sudo chown -R pi /home/pi </td></tr></table>
 
