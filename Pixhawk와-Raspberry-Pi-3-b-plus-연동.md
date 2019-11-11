@@ -94,3 +94,19 @@ enable_uart = 1
 
 라즈베리파이와 픽스호크를 ON 시킨 다음, 라즈베리파이에서 아래와 같이 실행한다.
 `sudo -s mavproxy.py --master=/dev/ttyAMA0 --baudrate 921600 --aircraft MyCopter`
+
+# 8. MAVProxy가 항상 실행되도록 환경구성
+ /etc/rc.local 파일의 마지막 'exit 0' 앞에 아래의 내용을 추가해준다.  
+&nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
+date <br>
+echo $PATH <br>
+PATH=$PATH:/bin:/sbin:/usr/bin:/usr/local/bin <br>
+export PATH <br>
+cd <br>
+screen -d -m -s /bin/bash mavproxy.py --master=/dev/ttyAMA0 --baudrate 57600 --aircraft MyCopter <br>
+) > /tmp/rc.log 2>&1  </td></tr></table>
+  
+라즈베리파이가 Pixhawk에 연결될 때마다 아래의 3개의 파일이 /home/pi/MyCopter/logs/YYYY-MM-DD 디렉토리에 생성된다.  
+* mav.parm : Pixhawk의 모든 매개 변수 값이 있는 텍스트 파일
+* flight.tlog : 미션 플래너 (및 기타 여러 도구)를 사용하여 열 수 있는 드론의 고도, 자세 등을 포함한 텔레메트리 로그
+* flight.tlog.raw : 위에서 언급 한 .tlog의 모든 데이터와 Pixhawk으로부터 받은 다른 직렬 데이터 (시작 문자열 또는 디버그 출력과 같은 비 MAVLink 형식 메시지를 포함 할 수 있음)
