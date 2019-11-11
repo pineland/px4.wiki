@@ -64,8 +64,28 @@ network={  <br>
 `$ sudo pip install pymavlink`  
 `$ sudo pip install mavproxy`  
 
-# 6. 직렬 포트의 OS 제어 비활성화
-Raspberry Pi 구성 유틸리티(raspi-config)를 사용한다.
+# 6. 직렬 포트 환경설정
+## 6.1 직렬 포트의 OS 제어 비활성화
+Raspberry Pi 구성 유틸리티(raspi-config)를 사용하여 아래와 같이 설정한다.
 `sudo raspi-config`  
-Interfacing Options > Serial  
-serial login shell은 disable하고 serial interface은 enable한다.  
+5. Interfacing Options > P6. Serial 에 접속 후, serial login shell은 disable하고 serial interface은 enable한다음 재부팅한다. 
+## 6.2 블루투스 모듈 비활성화
+Raspberry Pi 3B +의 경우, 블루투스 모듈이 uart 직렬 포트를 점유하고 있기 때문에 블루투스를 비활성화하기 위해서 /boot/config.txt 끝에 아래 사항을 추가한다.
+&nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
+dtoverlay = pi3-disable-bt <br>
+enable_uart = 1
+</td></tr></table>
+또한, /boot/cmdline.txt의 내용을 다음과 같이 편집한다.
+&nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> dwc_otg.lpm_enable=0 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles </td></tr></table>
+
+#### <참고> /boot/cmdline.txt의 옵션들   
+* dwg_otg.lpm_enable : 라즈베리파이의 USB 컨트롤러로 하여금 OTG(On-The-Go) 모드를 비활성화하도록한다. 운영체제의 적절한 지원 없이 해당 기능이 활성화 되면 문제가 발생할 수 있어 대부분의 라즈베리파이 리눅스 배포판들은 이 모드를 비활성화(0) 한다.
+* console : tty1 장치를 생성한다.
+* root : 리눅스 커널에게 시스템이 동작하는데 필요한 모든 파일들과 디렉터리들을 담고 있는 루트 파일 시스템이 어디에 있는지를 알려준다. 기본 데비안 배포판의 경우 루트파일 시스템은 SD 카드의 두 번째 파티션(디바이스 mmcblk0p2)으로 지정되어 있다.
+* rootfstype : 커널에게 루트 파일 시스템의 파티션 포맷을 알려준다. 데비안 배포판이 사용하는 EXT4 파일 시스템을 지정해주었다.
+  
+그 외의 옵션들은 일반 리눅스와 동일하다.  
+# 7. 연결 테스트
+
+라즈베리파이와 픽스호크를 ON 시킨 다음, 라즈베리파이에서 아래와 같이 실행한다.
+`sudo -s mavproxy.py --master=/dev/ttyAMA0 --baudrate 921600 --aircraft MyCopter`
