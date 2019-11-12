@@ -89,8 +89,8 @@ enable_uart = 1
 </td></tr></table>
 
 ### 6.2.2 블루투스가 Serial을 사용하지 않도록 disable
-`sudo systemctl disable hciuart`
-`sudo reboot now`
+`sudo systemctl disable hciuart`  
+`sudo reboot now`  
 ### 6.2.3 콘솔정보를 serial로 나가는 것을 중지
 /boot/cmdline.txt의 내용을 다음과 같이 편집한다.  
 &nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> dwc_otg.lpm_enable=0 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles </td></tr></table>
