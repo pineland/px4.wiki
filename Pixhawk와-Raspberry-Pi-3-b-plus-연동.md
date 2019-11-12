@@ -136,7 +136,7 @@ Linux에 DroneKit 설치에 대한 최신 지침은 <a href="http://python.drone
   
 DroneKit-Python dependancies (대부분 MAVProxy를 설치할 때 이미 설치됨)을 설치하고 MAVProxy가 시작될 때 DroneKit을 로드하도록 다음을 실행한다.
 &nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
-sudo apt-get install python-pip python-dev python-numpy python-opencv python-serial python-pyparsing python-wxgtk2.8 libxml2-dev libxslt-dev  <br>
+sudo apt-get install python-pip python-dev python-numpy python-opencv **python-serial python-pyparsing** python-wxgtk2.8 libxml2-dev libxslt-dev  <br>
 sudo pip install droneapi  <br>
 echo "module load droneapi.module.api" >> ~/.mavinit.scr </td></tr></table>
 
