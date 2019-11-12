@@ -87,6 +87,7 @@ Raspberry Pi 3B +의 경우, 블루투스 모듈이 uart 직렬 포트를 점유
 dtoverlay = pi3-disable-bt <br>
 enable_uart = 1
 </td></tr></table>
+
 ### 6.2.2 블루투스가 Serial을 사용하지 않도록 disable
 `sudo systemctl disable hciuart`
 `sudo reboot now`
