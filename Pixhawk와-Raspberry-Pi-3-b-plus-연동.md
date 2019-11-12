@@ -113,10 +113,10 @@ enable_uart = 1
 sudo chown -R pi /home/pi </td></tr></table>
 
 ## 7.2 MAVProxy start & ARMING_CHECK
-라즈베리파이와 픽스호크를 ON 시킨 다음, 라즈베리파이에서 아래와 같이 실행한다.
-`sudo -s mavproxy.py --master=/dev/ttyAMA0 --baudrate 921600 --aircraft MyCopter`
+라즈베리파이와 픽스호크를 ON 시킨 다음, 라즈베리파이에서 아래와 같이 실행한다.  
+`sudo -s mavproxy.py --master=/dev/ttyAMA0 --baudrate 921600 --aircraft MyCopter`  
 
-MAVProxy가 시작되면, 다음 명령을 입력하여 ARMING_CHECK 매개 변수 값을 표시 할 수 있어야 한다.
+MAVProxy가 시작되면, 다음 명령을 입력하여 ARMING_CHECK 매개 변수 값을 표시 할 수 있어야 한다.  
 &nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
 param show ARMING_CHECK <br>
 param set ARMING_CHECK 0 <br>
