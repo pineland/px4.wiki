@@ -68,7 +68,7 @@ network={  <br>
 
 # 6. 직렬 포트 환경설정
 ## 6.1 직렬 포트의 OS 제어 비활성화
-Raspberry Pi 구성 유틸리티(raspi-config)를 사용하여 아래와 같이 설정한다.
+Raspberry Pi 구성 유틸리티(raspi-config)를 사용하여 아래와 같이 설정한다.  
 `sudo raspi-config`  
 5. Interfacing Options > P6. Serial 에 접속 후, serial login shell은 disable하고 serial interface은 enable한다음 재부팅한다. 
 ## 6.2 블루투스 모듈 비활성화
