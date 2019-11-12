@@ -70,14 +70,18 @@ Raspberry Pi 구성 유틸리티(raspi-config)를 사용하여 아래와 같이 
 `sudo raspi-config`  
 5. Interfacing Options > P6. Serial 에 접속 후, serial login shell은 disable하고 serial interface은 enable한다음 재부팅한다. 
 ## 6.2 블루투스 모듈 비활성화
-Raspberry Pi 3B +의 경우, 블루투스 모듈이 uart 직렬 포트를 점유하고 있기 때문에 블루투스를 비활성화하기 위해서 /boot/config.txt 끝에 아래 사항을 추가한다.
+Raspberry Pi 3B +의 경우, 블루투스 모듈이 uart 직렬 포트를 점유하여 통신하고 있기 때문에 블루투스를 stop해야 정상적으로 uart를 사용할 수 있다. 이를 위해서 다음의 사항을 실행한다.
+### 6.2.1 /boot/config.txt 끝에 아래 사항을 추가
 &nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> 
 dtoverlay = pi3-disable-bt <br>
 enable_uart = 1
 </td></tr></table>
-또한, /boot/cmdline.txt의 내용을 다음과 같이 편집한다.
+### 6.2.2 블루투스가 Serial을 사용하지 않도록 disable
+`sudo systemctl disable hciuart`
+`sudo reboot now`
+### 6.2.3 콘솔정보를 serial로 나가는 것을 중지
+/boot/cmdline.txt의 내용을 다음과 같이 편집한다.  
 &nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td> dwc_otg.lpm_enable=0 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles </td></tr></table>
-
 ##### <참고> /boot/cmdline.txt (부트로더 설정파일)의 옵션들 
 라즈베리파이가 부팅될 때 콘솔의 외관을 바꾸거나 로딩할 커널을 지정하는 등의 리눅스 커널에 전달되는 옵션들을 담고 있는 파일.  
 * dwg_otg.lpm_enable : 라즈베리파이의 USB 컨트롤러로 하여금 OTG(On-The-Go) 모드를 비활성화하도록한다. 운영체제의 적절한 지원 없이 해당 기능이 활성화 되면 문제가 발생할 수 있어 대부분의 라즈베리파이 리눅스 배포판들은 이 모드를 비활성화(0) 한다.
