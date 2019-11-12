@@ -66,7 +66,8 @@ network={  <br>
 `$ sudo pip install future`  
 `$ sudo pip install pymavlink`  
 `$ sudo pip install mavproxy` 
-### 5.2.2 python 3.x (참조 : https://ardupilot.github.io/MAVProxy/html/getting_started/download_and_installation.html)
+### 5.2.2 python 3.x 
+* 참조 : https://ardupilot.github.io/MAVProxy/html/getting_started/download_and_installation.html
 `$ sudo apt-get update`  
 `$ sudo apt-get install python3-dev python3-opencv python3-wxgtk3.0 python3-pip python3-matplotlib python3-pygame python3-lxml python3-yaml libxml2-dev`  
 `$ sudo pip install Pypi`
