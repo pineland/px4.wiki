@@ -30,7 +30,7 @@
 ##### 4.1.1.1.1 WiFi 접속 설정
 처음에 부팅하면, 나라가 설정이 안되어 WiFi를 사용하지 못한다라는 메시지가 나온다. WiFi에 연결하는 방법은 다음과 같이 2가지가 있다.
 ###### 4.1.1.1.1.1 raspi-config > network > WiFi에서 Country, SSID, Password를 입력한다.
-###### 4.1.1.1.1.2 /etc/wpa_applicant.conf 파일에 다음을 넣어준다음, 재부팅한다.  
+###### 4.1.1.1.1.2 /etc/wpa_supplicant/wpa_supplicant.conf 파일에 다음을 넣어준다음, 재부팅한다.  
 &nbsp;&nbsp;&nbsp;&nbsp; <table><tr><td>
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev  <br>
 country=us  <br>
